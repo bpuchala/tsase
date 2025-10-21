@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-from numpy.distutils.core import setup, Extension
-import subprocess
-from sys import exit
+from setuptools import setup
+from numpy.f2py import get_include
+import numpy
 import os
 
 
@@ -11,7 +11,20 @@ for dirname, dirnames, filenames in os.walk('tsase'):
         packages.append(dirname.replace('/', '.'))
 
 
-al_ext = Extension(
+def get_f2py_extension(name, sources, include_dirs=None):
+    """Helper to create extension using numpy.f2py"""
+    from numpy.distutils.core import Extension
+    if include_dirs is None:
+        include_dirs = []
+    include_dirs.append(numpy.get_include())
+    return Extension(
+        name=name,
+        sources=sources,
+        include_dirs=include_dirs
+    )
+
+
+al_ext = get_f2py_extension(
     name='tsase.calculators.al.al_',
     sources=[
         'tsase/calculators/al/code/sumembforce.f',
@@ -26,7 +39,7 @@ al_ext = Extension(
 )
 
 
-lepspho_ext = Extension(
+lepspho_ext = get_f2py_extension(
     name='tsase.calculators.lepspho.lepspho_',
     sources=[
         'tsase/calculators/lepspho/code/lepspho.f',
@@ -34,7 +47,7 @@ lepspho_ext = Extension(
 )
 
 
-lj_ext = Extension(
+lj_ext = get_f2py_extension(
     name='tsase.calculators.lj.lj_',
     sources=[
         'tsase/calculators/lj/code/lj.f',
@@ -42,7 +55,7 @@ lj_ext = Extension(
 )
 
 
-morse_ext = Extension(
+morse_ext = get_f2py_extension(
     name='tsase.calculators.morse.morse_',
     sources=[
         'tsase/calculators/morse/code/morse.f',

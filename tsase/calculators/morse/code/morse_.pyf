@@ -1,0 +1,24 @@
+!    -*- f90 -*-
+! Note: the context of this file is case sensitive.
+
+python module morse_ ! in 
+    interface  ! in :morse_
+        subroutine force(n,r,f,u,bx,by,bz,de,belta,r0,r_cutoff) ! in :morse_:tsase/calculators/morse/code/morse.f
+            integer, optional,check(shape(r, 0) == 3 * n),depend(r) :: n=shape(r, 0) / 3
+            double precision dimension(3 * n) :: r
+            double precision dimension(3 * n),depend(n) :: f
+            double precision dimension(1) :: u
+            double precision :: bx
+            double precision :: by
+            double precision :: bz
+            double precision :: de
+            double precision :: belta
+            double precision :: r0
+            double precision :: r_cutoff
+        end subroutine force
+    end interface 
+end python module morse_
+
+! This file was auto-generated with f2py (version:2.2.6).
+! See:
+! https://web.archive.org/web/20140822061353/http://cens.ioc.ee/projects/f2py2e

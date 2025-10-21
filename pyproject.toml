@@ -1,0 +1,19 @@
+[build-system]
+requires = ["meson-python", "numpy>=2.0"]
+build-backend = "mesonpy"
+
+[project]
+name = "tsase"
+version = "1.0"
+description = "Library based upon ASE for transition state theory calculations."
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Henkelman Research Group", email = "henkelman@utexas.edu"}
+]
+dependencies = [
+    "numpy>=2.0",
+]
+
+[project.urls]
+Homepage = "http://www.henkelmanlab.org"

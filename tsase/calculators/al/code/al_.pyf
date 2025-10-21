@@ -1,0 +1,906 @@
+!    -*- f90 -*-
+! Note: the context of this file is case sensitive.
+
+python module al_ ! in 
+    interface  ! in :al_
+        subroutine sumforce(ipot,fa1,fa2) ! in :al_:tsase/calculators/al/code/sumembforce.f
+            integer :: ipot
+            real*8 dimension(15000) :: fa1
+            real*8 dimension(15000) :: fa2
+            integer :: indupd
+            integer :: nstupd
+            integer :: nintpr
+            integer :: mxipot
+            integer :: icntud
+            integer dimension(10000) :: nuptdl
+            integer :: initflag
+            integer :: nncount
+            real*8 dimension(15000) :: rold
+            real*8 :: dr
+            real*8 :: dr1
+            real*8 :: dr2
+            real*8 dimension(3) :: rij
+            real*8 dimension(3) :: rxyz
+            real*8 dimension(200000) :: r2pr
+            real*8 dimension(600000) :: delpr
+            real*8 dimension(5000) :: r2st
+            real*8 dimension(200000) :: rhoij
+            real*8 dimension(600000) :: rhofij
+            real*8 dimension(600000) :: rhofji
+            real*8 dimension(200000) :: rhoji
+            real*8 dimension(200000) :: potpr
+            real*8 dimension(200000) :: drhoijr
+            real*8 dimension(200000) :: drhojir
+            integer dimension(2,200000) :: indpra
+            integer dimension(5000,3) :: iptpr1
+            integer dimension(4) :: iptcom
+            integer dimension(3) :: nintst
+            integer dimension(3) :: natm1
+            integer dimension(3) :: natm2
+            integer dimension(3) :: nintp
+            integer dimension(3) :: isame
+            integer dimension(3) :: ifisame
+            integer dimension(3) :: nshift
+            common /intlis/ indupd,nstupd,nintpr,mxipot,icntud,nuptdl
+            common /neighborlist/ initflag,nncount,rold,dr,dr1,dr2,rij,rxyz,r2pr,delpr,r2st,rhoij,rhofij,rhofji,rhoji,potpr,drhoijr,drhojir,indpra,iptpr1,iptcom,nintst,natm1,natm2,nintp
+            common /things/ isame,ifisame,nshift
+        end subroutine sumforce
+        subroutine potinit ! in :al_:tsase/calculators/al/code/potinit.f
+            real*8 :: crate
+            real*8 :: temmas
+            real*8 :: pextl
+            real*8 :: volapp
+            real*8 :: plambd
+            real*8 :: ratlinch
+            real*8 :: colrat
+            logical :: incol
+            logical :: imasv
+            logical :: irate
+            integer :: nmasv
+            real*8 :: textl
+            logical :: ipres
+            logical :: ipcol
+            logical :: ilinch
+            logical :: iqkmin
+            logical :: ispf
+            integer :: indpara
+            real*8 :: cosphismall
+            real*8 :: cosphilarge
+            real*8 :: tolforce
+            logical :: inudge
+            logical :: iqkmconv
+            real*8 :: ax
+            real*8 :: ay
+            real*8 :: az
+            real*8 :: ax0
+            real*8 :: ay0
+            real*8 :: az0
+            real*8 :: alpha
+            real*8 :: beta
+            real*8 :: gamma
+            real*8 :: sinalp
+            real*8 :: cosalp
+            real*8 :: sinbet
+            real*8 :: cosbet
+            real*8 :: singam
+            real*8 :: cosgam
+            real*8 :: zsurf
+            real*8 :: zbott
+            integer :: indzbott
+            integer :: indzsurf
+            real*8 dimension(15000) :: ra
+            real*8 :: pmass
+            real*8 :: volm
+            real*8 dimension(10) :: amass
+            real*8 dimension(15000) :: avera
+            real*8 dimension(15000) :: sumra
+            real*8 dimension(15000) :: ranopbc
+            real*8 dimension(15000) :: va
+            real*8 dimension(15000) :: fa
+            real*8 :: volv
+            real*8 dimension(5000) :: potpat
+            real*8 dimension(15000) :: djnudge
+            real*8 dimension(15000) :: djnnudge
+            real*8 dimension(15000) :: fuperpt2
+            real*8 dimension(15000) :: fat2
+            integer :: indupdproj
+            integer dimension(5000) :: itag
+            integer :: natoms
+            integer :: natype
+            integer dimension(10) :: natms
+            real*8 dimension(15000) :: rinfraperm
+            integer :: ninfraperm
+            integer :: nainfraperm
+            integer :: naperm
+            integer dimension(5000) :: iperm
+            integer dimension(5000) :: itinfraperm
+            real*8 dimension(15000) :: harmcntr
+            real*8 dimension(5000) :: harmspr
+            integer :: nharm
+            integer dimension(5000) :: iharm
+            real*8 dimension(1200) :: sprconfpi
+            real*8 dimension(1200) :: enerfpi
+            real*8 dimension(1200) :: cntrfa
+            integer :: nfpi
+            integer :: nfpistr
+            integer :: nfpicir
+            integer :: nfpicnt
+            integer dimension(10) :: nfpicom
+            integer dimension(1200) :: itagfpi
+            integer :: numimage
+            integer dimension(1200) :: ifpi
+            integer dimension(1200) :: nimfpi
+            integer dimension(1200) :: numfpi
+            integer :: naconstr
+            integer dimension(5000) :: iconstr
+            integer :: indallinchains
+            integer :: indallfixend
+            integer :: ifirsttag
+            character*1 dimension(10,80) :: cphead
+            integer dimension(15000) :: ilangevin
+            integer :: nlangevin
+            real*8 :: ttot
+            real*8 dimension(6,10) :: tt
+            real*8 :: utot
+            real*8 dimension(55) :: ut
+            real*8 :: virtot
+            real*8 dimension(55) :: virial
+            real*8 dimension(6,55) :: virmat
+            real*8 :: virvec
+            real*8 dimension(5000) :: potenpat
+            real*8 dimension(5000,3) :: eldensity
+            integer :: iatshift1
+            integer :: iatshift2
+            real*8 dimension(100,3) :: potpar
+            real*8 :: rskinmax
+            real*8 dimension(3) :: rskin
+            real*8 dimension(3) :: rskin2
+            real*8 dimension(3) :: skndpt
+            real*8 dimension(3) :: rcut
+            real*8 dimension(3) :: rcut2
+            real*8 dimension(10) :: rhocut1st
+            real*8 dimension(10) :: rhocut2st
+            real*8 dimension(10) :: phicutst
+            integer :: maxneb
+            integer :: maxnpr
+            integer :: npotpar
+            integer :: iorderf
+            integer :: indf1
+            integer :: lunout
+            integer :: luninp
+            integer :: lunci
+            integer :: lunco
+            integer :: luncm
+            integer :: lunpot
+            integer :: lunins
+            integer :: luntgr
+            integer :: lunaco
+            integer :: lunvis
+            integer :: lunattr
+            integer :: luncofpi
+            integer :: lunoutfpi
+            integer :: lunqckmin
+            integer :: lunmaxim
+            integer :: luncish
+            integer :: indupd
+            integer :: nstupd
+            integer :: nintpr
+            integer :: mxipot
+            integer :: icntud
+            integer dimension(10000) :: nuptdl
+            integer :: initflag
+            integer :: nncount
+            real*8 dimension(15000) :: rold
+            real*8 :: dr
+            real*8 :: dr1
+            real*8 :: dr2
+            real*8 dimension(3) :: rij
+            real*8 dimension(3) :: rxyz
+            real*8 dimension(200000) :: r2pr
+            real*8 dimension(600000) :: delpr
+            real*8 dimension(5000) :: r2st
+            real*8 dimension(200000) :: rhoij
+            real*8 dimension(600000) :: rhofij
+            real*8 dimension(600000) :: rhofji
+            real*8 dimension(200000) :: rhoji
+            real*8 dimension(200000) :: potpr
+            real*8 dimension(200000) :: drhoijr
+            real*8 dimension(200000) :: drhojir
+            integer dimension(2,200000) :: indpra
+            integer dimension(5000,3) :: iptpr1
+            integer dimension(4) :: iptcom
+            integer dimension(3) :: nintst
+            integer dimension(3) :: natm1
+            integer dimension(3) :: natm2
+            integer dimension(3) :: nintp
+            real*8 dimension(15000) :: ralocal
+            common /baths/ crate,temmas,pextl,volapp,plambd,ratlinch,colrat,incol,imasv,irate,nmasv,textl,ipres,ipcol,ilinch,iqkmin,ispf,indpara
+            common /nudge/ cosphismall,cosphilarge,tolforce,inudge,iqkmconv
+            common /geom/ ax,ay,az,ax0,ay0,az0,alpha,beta,gamma,sinalp,cosalp,sinbet,cosbet,singam,cosgam,zsurf,zbott,indzbott,indzsurf
+            common /conf1/ ra,pmass,volm,amass,avera,sumra,ranopbc
+            common /conf2/ va,fa,volv,potpat,djnudge,djnnudge,fuperpt2,fat2,indupdproj
+            common /conf3/ itag,natoms,natype,natms
+            common /permafrost/ rinfraperm,ninfraperm,nainfraperm,naperm,iperm,itinfraperm
+            common /harmcntr/ harmcntr,harmspr,nharm,iharm
+            common /fpi/ sprconfpi,enerfpi,cntrfa,nfpi,nfpistr,nfpicir,nfpicnt,nfpicom,itagfpi,numimage,ifpi,nimfpi,numfpi,naconstr,iconstr,indallinchains,indallfixend,ifirsttag
+            common /conf4/ cphead
+            common /langevin/ ilangevin,nlangevin
+            common /energy/ ttot,tt,utot,ut,virtot,virial,virmat,virvec
+            common /enperat/ potenpat,eldensity,iatshift1,iatshift2
+            common /potent/ potpar,rskinmax,rskin,rskin2,skndpt,rcut,rcut2,rhocut1st,rhocut2st,phicutst,maxneb,maxnpr,npotpar,iorderf,indf1
+            common /lunits/ lunout,luninp,lunci,lunco,luncm,lunpot,lunins,luntgr,lunaco,lunvis,lunattr,luncofpi,lunoutfpi,lunqckmin,lunmaxim,luncish
+            common /intlis/ indupd,nstupd,nintpr,mxipot,icntud,nuptdl
+            common /neighborlist/ initflag,nncount,rold,dr,dr1,dr2,rij,rxyz,r2pr,delpr,r2st,rhoij,rhofij,rhofji,rhoji,potpr,drhoijr,drhojir,indpra,iptpr1,iptcom,nintst,natm1,natm2,nintp
+            common /unscale/ ralocal
+        end subroutine potinit
+        subroutine gagafe(natom1,ra1,fa1,natom2,ra2,fa2,utot,virial,ipot,isame) ! in :al_:tsase/calculators/al/code/gagafeDblexp.f
+            integer :: natom1
+            real*8 dimension(15000) :: ra1
+            real*8 dimension(15000) :: fa1
+            integer :: natom2
+            real*8 dimension(15000) :: ra2
+            real*8 dimension(15000) :: fa2
+            real*8 :: utot
+            real*8 :: virial
+            integer :: ipot
+            integer :: isame
+            real*8 :: ax
+            real*8 :: ay
+            real*8 :: az
+            real*8 :: ax0
+            real*8 :: ay0
+            real*8 :: az0
+            real*8 :: alpha
+            real*8 :: beta
+            real*8 :: gamma
+            real*8 :: sinalp
+            real*8 :: cosalp
+            real*8 :: sinbet
+            real*8 :: cosbet
+            real*8 :: singam
+            real*8 :: cosgam
+            real*8 :: zsurf
+            real*8 :: zbott
+            integer :: indzbott
+            integer :: indzsurf
+            real*8 :: crate
+            real*8 :: temmas
+            real*8 :: pextl
+            real*8 :: volapp
+            real*8 :: plambd
+            real*8 :: ratlinch
+            real*8 :: colrat
+            logical :: incol
+            logical :: imasv
+            logical :: irate
+            integer :: nmasv
+            real*8 :: textl
+            logical :: ipres
+            logical :: ipcol
+            logical :: ilinch
+            logical :: iqkmin
+            logical :: ispf
+            integer :: indpara
+            real*8 :: cosphismall
+            real*8 :: cosphilarge
+            real*8 :: tolforce
+            logical :: inudge
+            logical :: iqkmconv
+            real*8 dimension(100,3) :: potpar
+            real*8 :: rskinmax
+            real*8 dimension(3) :: rskin
+            real*8 dimension(3) :: rskin2
+            real*8 dimension(3) :: skndpt
+            real*8 dimension(3) :: rcut
+            real*8 dimension(3) :: rcut2
+            real*8 dimension(10) :: rhocut1st
+            real*8 dimension(10) :: rhocut2st
+            real*8 dimension(10) :: phicutst
+            integer :: maxneb
+            integer :: maxnpr
+            integer :: npotpar
+            integer :: iorderf
+            integer :: indf1
+            real*8 dimension(15000) :: ra
+            real*8 :: pmass
+            real*8 :: volm
+            real*8 dimension(10) :: amass
+            real*8 dimension(15000) :: avera
+            real*8 dimension(15000) :: sumra
+            real*8 dimension(15000) :: ranopbc
+            real*8 dimension(15000) :: va
+            real*8 dimension(15000) :: fa
+            real*8 :: volv
+            real*8 dimension(5000) :: potpat
+            real*8 dimension(15000) :: djnudge
+            real*8 dimension(15000) :: djnnudge
+            real*8 dimension(15000) :: fuperpt2
+            real*8 dimension(15000) :: fat2
+            integer :: indupdproj
+            integer dimension(5000) :: itag
+            integer :: natoms
+            integer :: natype
+            integer dimension(10) :: natms
+            real*8 dimension(15000) :: rinfraperm
+            integer :: ninfraperm
+            integer :: nainfraperm
+            integer :: naperm
+            integer dimension(5000) :: iperm
+            integer dimension(5000) :: itinfraperm
+            real*8 dimension(15000) :: harmcntr
+            real*8 dimension(5000) :: harmspr
+            integer :: nharm
+            integer dimension(5000) :: iharm
+            real*8 dimension(1200) :: sprconfpi
+            real*8 dimension(1200) :: enerfpi
+            real*8 dimension(1200) :: cntrfa
+            integer :: nfpi
+            integer :: nfpistr
+            integer :: nfpicir
+            integer :: nfpicnt
+            integer dimension(10) :: nfpicom
+            integer dimension(1200) :: itagfpi
+            integer :: numimage
+            integer dimension(1200) :: ifpi
+            integer dimension(1200) :: nimfpi
+            integer dimension(1200) :: numfpi
+            integer :: naconstr
+            integer dimension(5000) :: iconstr
+            integer :: indallinchains
+            integer :: indallfixend
+            integer :: ifirsttag
+            character*1 dimension(10,80) :: cphead
+            integer dimension(15000) :: ilangevin
+            integer :: nlangevin
+            real*8 dimension(5000) :: potenpat
+            real*8 dimension(5000,3) :: eldensity
+            integer :: iatshift1
+            integer :: iatshift2
+            integer :: lunout
+            integer :: luninp
+            integer :: lunci
+            integer :: lunco
+            integer :: luncm
+            integer :: lunpot
+            integer :: lunins
+            integer :: luntgr
+            integer :: lunaco
+            integer :: lunvis
+            integer :: lunattr
+            integer :: luncofpi
+            integer :: lunoutfpi
+            integer :: lunqckmin
+            integer :: lunmaxim
+            integer :: luncish
+            integer :: indupd
+            integer :: nstupd
+            integer :: nintpr
+            integer :: mxipot
+            integer :: icntud
+            integer dimension(10000) :: nuptdl
+            integer :: initflag
+            integer :: nncount
+            real*8 dimension(15000) :: rold
+            real*8 :: dr
+            real*8 :: dr1
+            real*8 :: dr2
+            real*8 dimension(3) :: rij
+            real*8 dimension(3) :: rxyz
+            real*8 dimension(200000) :: r2pr
+            real*8 dimension(600000) :: delpr
+            real*8 dimension(5000) :: r2st
+            real*8 dimension(200000) :: rhoij
+            real*8 dimension(600000) :: rhofij
+            real*8 dimension(600000) :: rhofji
+            real*8 dimension(200000) :: rhoji
+            real*8 dimension(200000) :: potpr
+            real*8 dimension(200000) :: drhoijr
+            real*8 dimension(200000) :: drhojir
+            integer dimension(2,200000) :: indpra
+            integer dimension(5000,3) :: iptpr1
+            integer dimension(4) :: iptcom
+            integer dimension(3) :: nintst
+            integer dimension(3) :: natm1
+            integer dimension(3) :: natm2
+            integer dimension(3) :: nintp
+            real*8 dimension(15000) :: ralocal
+            common /geom/ ax,ay,az,ax0,ay0,az0,alpha,beta,gamma,sinalp,cosalp,sinbet,cosbet,singam,cosgam,zsurf,zbott,indzbott,indzsurf
+            common /baths/ crate,temmas,pextl,volapp,plambd,ratlinch,colrat,incol,imasv,irate,nmasv,textl,ipres,ipcol,ilinch,iqkmin,ispf,indpara
+            common /nudge/ cosphismall,cosphilarge,tolforce,inudge,iqkmconv
+            common /potent/ potpar,rskinmax,rskin,rskin2,skndpt,rcut,rcut2,rhocut1st,rhocut2st,phicutst,maxneb,maxnpr,npotpar,iorderf,indf1
+            common /conf1/ ra,pmass,volm,amass,avera,sumra,ranopbc
+            common /conf2/ va,fa,volv,potpat,djnudge,djnnudge,fuperpt2,fat2,indupdproj
+            common /conf3/ itag,natoms,natype,natms
+            common /permafrost/ rinfraperm,ninfraperm,nainfraperm,naperm,iperm,itinfraperm
+            common /harmcntr/ harmcntr,harmspr,nharm,iharm
+            common /fpi/ sprconfpi,enerfpi,cntrfa,nfpi,nfpistr,nfpicir,nfpicnt,nfpicom,itagfpi,numimage,ifpi,nimfpi,numfpi,naconstr,iconstr,indallinchains,indallfixend,ifirsttag
+            common /conf4/ cphead
+            common /langevin/ ilangevin,nlangevin
+            common /enperat/ potenpat,eldensity,iatshift1,iatshift2
+            common /lunits/ lunout,luninp,lunci,lunco,luncm,lunpot,lunins,luntgr,lunaco,lunvis,lunattr,luncofpi,lunoutfpi,lunqckmin,lunmaxim,luncish
+            common /intlis/ indupd,nstupd,nintpr,mxipot,icntud,nuptdl
+            common /neighborlist/ initflag,nncount,rold,dr,dr1,dr2,rij,rxyz,r2pr,delpr,r2st,rhoij,rhofij,rhofji,rhoji,potpr,drhoijr,drhojir,indpra,iptpr1,iptcom,nintst,natm1,natm2,nintp
+            common /unscale/ ralocal
+        end subroutine gagafe
+        subroutine force(n,r,f,u,bx,by,bz) ! in :al_:tsase/calculators/al/code/forces.f
+            integer, optional,check(shape(r, 0) == 3 * n),depend(r) :: n=shape(r, 0) / 3
+            real*8 dimension(3 * n) :: r
+            real*8 dimension(3 * n),depend(n) :: f
+            real*8 dimension(1) :: u
+            real*8 :: bx
+            real*8 :: by
+            real*8 :: bz
+            real*8 :: crate
+            real*8 :: temmas
+            real*8 :: pextl
+            real*8 :: volapp
+            real*8 :: plambd
+            real*8 :: ratlinch
+            real*8 :: colrat
+            logical :: incol
+            logical :: imasv
+            logical :: irate
+            integer :: nmasv
+            real*8 :: textl
+            logical :: ipres
+            logical :: ipcol
+            logical :: ilinch
+            logical :: iqkmin
+            logical :: ispf
+            integer :: indpara
+            real*8 :: cosphismall
+            real*8 :: cosphilarge
+            real*8 :: tolforce
+            logical :: inudge
+            logical :: iqkmconv
+            real*8 :: ax
+            real*8 :: ay
+            real*8 :: az
+            real*8 :: ax0
+            real*8 :: ay0
+            real*8 :: az0
+            real*8 :: alpha
+            real*8 :: beta
+            real*8 :: gamma
+            real*8 :: sinalp
+            real*8 :: cosalp
+            real*8 :: sinbet
+            real*8 :: cosbet
+            real*8 :: singam
+            real*8 :: cosgam
+            real*8 :: zsurf
+            real*8 :: zbott
+            integer :: indzbott
+            integer :: indzsurf
+            real*8 dimension(15000) :: ra
+            real*8 :: pmass
+            real*8 :: volm
+            real*8 dimension(10) :: amass
+            real*8 dimension(15000) :: avera
+            real*8 dimension(15000) :: sumra
+            real*8 dimension(15000) :: ranopbc
+            real*8 dimension(15000) :: va
+            real*8 dimension(15000) :: fa
+            real*8 :: volv
+            real*8 dimension(5000) :: potpat
+            real*8 dimension(15000) :: djnudge
+            real*8 dimension(15000) :: djnnudge
+            real*8 dimension(15000) :: fuperpt2
+            real*8 dimension(15000) :: fat2
+            integer :: indupdproj
+            integer dimension(5000) :: itag
+            integer :: natoms
+            integer :: natype
+            integer dimension(10) :: natms
+            real*8 dimension(15000) :: rinfraperm
+            integer :: ninfraperm
+            integer :: nainfraperm
+            integer :: naperm
+            integer dimension(5000) :: iperm
+            integer dimension(5000) :: itinfraperm
+            real*8 dimension(15000) :: harmcntr
+            real*8 dimension(5000) :: harmspr
+            integer :: nharm
+            integer dimension(5000) :: iharm
+            real*8 dimension(1200) :: sprconfpi
+            real*8 dimension(1200) :: enerfpi
+            real*8 dimension(1200) :: cntrfa
+            integer :: nfpi
+            integer :: nfpistr
+            integer :: nfpicir
+            integer :: nfpicnt
+            integer dimension(10) :: nfpicom
+            integer dimension(1200) :: itagfpi
+            integer :: numimage
+            integer dimension(1200) :: ifpi
+            integer dimension(1200) :: nimfpi
+            integer dimension(1200) :: numfpi
+            integer :: naconstr
+            integer dimension(5000) :: iconstr
+            integer :: indallinchains
+            integer :: indallfixend
+            integer :: ifirsttag
+            character*1 dimension(10,80) :: cphead
+            integer dimension(15000) :: ilangevin
+            integer :: nlangevin
+            real*8 :: ttot
+            real*8 dimension(6,10) :: tt
+            real*8 :: utot
+            real*8 dimension(55) :: ut
+            real*8 :: virtot
+            real*8 dimension(55) :: virial
+            real*8 dimension(6,55) :: virmat
+            real*8 :: virvec
+            real*8 dimension(5000) :: potenpat
+            real*8 dimension(5000,3) :: eldensity
+            integer :: iatshift1
+            integer :: iatshift2
+            real*8 dimension(100,3) :: potpar
+            real*8 :: rskinmax
+            real*8 dimension(3) :: rskin
+            real*8 dimension(3) :: rskin2
+            real*8 dimension(3) :: skndpt
+            real*8 dimension(3) :: rcut
+            real*8 dimension(3) :: rcut2
+            real*8 dimension(10) :: rhocut1st
+            real*8 dimension(10) :: rhocut2st
+            real*8 dimension(10) :: phicutst
+            integer :: maxneb
+            integer :: maxnpr
+            integer :: npotpar
+            integer :: iorderf
+            integer :: indf1
+            integer :: lunout
+            integer :: luninp
+            integer :: lunci
+            integer :: lunco
+            integer :: luncm
+            integer :: lunpot
+            integer :: lunins
+            integer :: luntgr
+            integer :: lunaco
+            integer :: lunvis
+            integer :: lunattr
+            integer :: luncofpi
+            integer :: lunoutfpi
+            integer :: lunqckmin
+            integer :: lunmaxim
+            integer :: luncish
+            integer :: indupd
+            integer :: nstupd
+            integer :: nintpr
+            integer :: mxipot
+            integer :: icntud
+            integer dimension(10000) :: nuptdl
+            integer :: initflag
+            integer :: nncount
+            real*8 dimension(15000) :: rold
+            real*8 :: dr
+            real*8 :: dr1
+            real*8 :: dr2
+            real*8 dimension(3) :: rij
+            real*8 dimension(3) :: rxyz
+            real*8 dimension(200000) :: r2pr
+            real*8 dimension(600000) :: delpr
+            real*8 dimension(5000) :: r2st
+            real*8 dimension(200000) :: rhoij
+            real*8 dimension(600000) :: rhofij
+            real*8 dimension(600000) :: rhofji
+            real*8 dimension(200000) :: rhoji
+            real*8 dimension(200000) :: potpr
+            real*8 dimension(200000) :: drhoijr
+            real*8 dimension(200000) :: drhojir
+            integer dimension(2,200000) :: indpra
+            integer dimension(5000,3) :: iptpr1
+            integer dimension(4) :: iptcom
+            integer dimension(3) :: nintst
+            integer dimension(3) :: natm1
+            integer dimension(3) :: natm2
+            integer dimension(3) :: nintp
+            real*8 dimension(15000) :: ralocal
+            common /baths/ crate,temmas,pextl,volapp,plambd,ratlinch,colrat,incol,imasv,irate,nmasv,textl,ipres,ipcol,ilinch,iqkmin,ispf,indpara
+            common /nudge/ cosphismall,cosphilarge,tolforce,inudge,iqkmconv
+            common /geom/ ax,ay,az,ax0,ay0,az0,alpha,beta,gamma,sinalp,cosalp,sinbet,cosbet,singam,cosgam,zsurf,zbott,indzbott,indzsurf
+            common /conf1/ ra,pmass,volm,amass,avera,sumra,ranopbc
+            common /conf2/ va,fa,volv,potpat,djnudge,djnnudge,fuperpt2,fat2,indupdproj
+            common /conf3/ itag,natoms,natype,natms
+            common /permafrost/ rinfraperm,ninfraperm,nainfraperm,naperm,iperm,itinfraperm
+            common /harmcntr/ harmcntr,harmspr,nharm,iharm
+            common /fpi/ sprconfpi,enerfpi,cntrfa,nfpi,nfpistr,nfpicir,nfpicnt,nfpicom,itagfpi,numimage,ifpi,nimfpi,numfpi,naconstr,iconstr,indallinchains,indallfixend,ifirsttag
+            common /conf4/ cphead
+            common /langevin/ ilangevin,nlangevin
+            common /energy/ ttot,tt,utot,ut,virtot,virial,virmat,virvec
+            common /enperat/ potenpat,eldensity,iatshift1,iatshift2
+            common /potent/ potpar,rskinmax,rskin,rskin2,skndpt,rcut,rcut2,rhocut1st,rhocut2st,phicutst,maxneb,maxnpr,npotpar,iorderf,indf1
+            common /lunits/ lunout,luninp,lunci,lunco,luncm,lunpot,lunins,luntgr,lunaco,lunvis,lunattr,luncofpi,lunoutfpi,lunqckmin,lunmaxim,luncish
+            common /intlis/ indupd,nstupd,nintpr,mxipot,icntud,nuptdl
+            common /neighborlist/ initflag,nncount,rold,dr,dr1,dr2,rij,rxyz,r2pr,delpr,r2st,rhoij,rhofij,rhofji,rhoji,potpr,drhoijr,drhojir,indpra,iptpr1,iptcom,nintst,natm1,natm2,nintp
+            common /unscale/ ralocal
+        end subroutine force
+        subroutine fint(rho1,natm1,ipot,emb) ! in :al_:tsase/calculators/al/code/fofrhoDblexp.f
+            real*8 dimension(5000,3) :: rho1
+            integer dimension(3) :: natm1
+            integer :: ipot
+            real*8 dimension(5000,3) :: emb
+            real*8 dimension(15000) :: ra
+            real*8 :: pmass
+            real*8 :: volm
+            real*8 dimension(10) :: amass
+            real*8 dimension(15000) :: avera
+            real*8 dimension(15000) :: sumra
+            real*8 dimension(15000) :: ranopbc
+            real*8 dimension(15000) :: va
+            real*8 dimension(15000) :: fa
+            real*8 :: volv
+            real*8 dimension(5000) :: potpat
+            real*8 dimension(15000) :: djnudge
+            real*8 dimension(15000) :: djnnudge
+            real*8 dimension(15000) :: fuperpt2
+            real*8 dimension(15000) :: fat2
+            integer :: indupdproj
+            integer dimension(5000) :: itag
+            integer :: natoms
+            integer :: natype
+            integer dimension(10) :: natms
+            real*8 dimension(15000) :: rinfraperm
+            integer :: ninfraperm
+            integer :: nainfraperm
+            integer :: naperm
+            integer dimension(5000) :: iperm
+            integer dimension(5000) :: itinfraperm
+            real*8 dimension(15000) :: harmcntr
+            real*8 dimension(5000) :: harmspr
+            integer :: nharm
+            integer dimension(5000) :: iharm
+            real*8 dimension(1200) :: sprconfpi
+            real*8 dimension(1200) :: enerfpi
+            real*8 dimension(1200) :: cntrfa
+            integer :: nfpi
+            integer :: nfpistr
+            integer :: nfpicir
+            integer :: nfpicnt
+            integer dimension(10) :: nfpicom
+            integer dimension(1200) :: itagfpi
+            integer :: numimage
+            integer dimension(1200) :: ifpi
+            integer dimension(1200) :: nimfpi
+            integer dimension(1200) :: numfpi
+            integer :: naconstr
+            integer dimension(5000) :: iconstr
+            integer :: indallinchains
+            integer :: indallfixend
+            integer :: ifirsttag
+            character*1 dimension(10,80) :: cphead
+            integer dimension(15000) :: ilangevin
+            integer :: nlangevin
+            real*8 dimension(100,3) :: potpar
+            real*8 :: rskinmax
+            real*8 dimension(3) :: rskin
+            real*8 dimension(3) :: rskin2
+            real*8 dimension(3) :: skndpt
+            real*8 dimension(3) :: rcut
+            real*8 dimension(3) :: rcut2
+            real*8 dimension(10) :: rhocut1st
+            real*8 dimension(10) :: rhocut2st
+            real*8 dimension(10) :: phicutst
+            integer :: maxneb
+            integer :: maxnpr
+            integer :: npotpar
+            integer :: iorderf
+            integer :: indf1
+            common /conf1/ ra,pmass,volm,amass,avera,sumra,ranopbc
+            common /conf2/ va,fa,volv,potpat,djnudge,djnnudge,fuperpt2,fat2,indupdproj
+            common /conf3/ itag,natoms,natype,natms
+            common /permafrost/ rinfraperm,ninfraperm,nainfraperm,naperm,iperm,itinfraperm
+            common /harmcntr/ harmcntr,harmspr,nharm,iharm
+            common /fpi/ sprconfpi,enerfpi,cntrfa,nfpi,nfpistr,nfpicir,nfpicnt,nfpicom,itagfpi,numimage,ifpi,nimfpi,numfpi,naconstr,iconstr,indallinchains,indallfixend,ifirsttag
+            common /conf4/ cphead
+            common /langevin/ ilangevin,nlangevin
+            common /potent/ potpar,rskinmax,rskin,rskin2,skndpt,rcut,rcut2,rhocut1st,rhocut2st,phicutst,maxneb,maxnpr,npotpar,iorderf,indf1
+        end subroutine fint
+        subroutine embed(frhotot,embvir) ! in :al_:tsase/calculators/al/code/embedenergy.f
+            real*8 :: frhotot
+            real*8 :: embvir
+            real*8 dimension(15000) :: ra
+            real*8 :: pmass
+            real*8 :: volm
+            real*8 dimension(10) :: amass
+            real*8 dimension(15000) :: avera
+            real*8 dimension(15000) :: sumra
+            real*8 dimension(15000) :: ranopbc
+            real*8 dimension(15000) :: va
+            real*8 dimension(15000) :: fa
+            real*8 :: volv
+            real*8 dimension(5000) :: potpat
+            real*8 dimension(15000) :: djnudge
+            real*8 dimension(15000) :: djnnudge
+            real*8 dimension(15000) :: fuperpt2
+            real*8 dimension(15000) :: fat2
+            integer :: indupdproj
+            integer dimension(5000) :: itag
+            integer :: natoms
+            integer :: natype
+            integer dimension(10) :: natms
+            real*8 dimension(15000) :: rinfraperm
+            integer :: ninfraperm
+            integer :: nainfraperm
+            integer :: naperm
+            integer dimension(5000) :: iperm
+            integer dimension(5000) :: itinfraperm
+            real*8 dimension(15000) :: harmcntr
+            real*8 dimension(5000) :: harmspr
+            integer :: nharm
+            integer dimension(5000) :: iharm
+            real*8 dimension(1200) :: sprconfpi
+            real*8 dimension(1200) :: enerfpi
+            real*8 dimension(1200) :: cntrfa
+            integer :: nfpi
+            integer :: nfpistr
+            integer :: nfpicir
+            integer :: nfpicnt
+            integer dimension(10) :: nfpicom
+            integer dimension(1200) :: itagfpi
+            integer :: numimage
+            integer dimension(1200) :: ifpi
+            integer dimension(1200) :: nimfpi
+            integer dimension(1200) :: numfpi
+            integer :: naconstr
+            integer dimension(5000) :: iconstr
+            integer :: indallinchains
+            integer :: indallfixend
+            integer :: ifirsttag
+            character*1 dimension(10,80) :: cphead
+            integer dimension(15000) :: ilangevin
+            integer :: nlangevin
+            integer :: lunout
+            integer :: luninp
+            integer :: lunci
+            integer :: lunco
+            integer :: luncm
+            integer :: lunpot
+            integer :: lunins
+            integer :: luntgr
+            integer :: lunaco
+            integer :: lunvis
+            integer :: lunattr
+            integer :: luncofpi
+            integer :: lunoutfpi
+            integer :: lunqckmin
+            integer :: lunmaxim
+            integer :: luncish
+            integer :: indupd
+            integer :: nstupd
+            integer :: nintpr
+            integer :: mxipot
+            integer :: icntud
+            integer dimension(10000) :: nuptdl
+            integer :: initflag
+            integer :: nncount
+            real*8 dimension(15000) :: rold
+            real*8 :: dr
+            real*8 :: dr1
+            real*8 :: dr2
+            real*8 dimension(3) :: rij
+            real*8 dimension(3) :: rxyz
+            real*8 dimension(200000) :: r2pr
+            real*8 dimension(600000) :: delpr
+            real*8 dimension(5000) :: r2st
+            real*8 dimension(200000) :: rhoij
+            real*8 dimension(600000) :: rhofij
+            real*8 dimension(600000) :: rhofji
+            real*8 dimension(200000) :: rhoji
+            real*8 dimension(200000) :: potpr
+            real*8 dimension(200000) :: drhoijr
+            real*8 dimension(200000) :: drhojir
+            integer dimension(2,200000) :: indpra
+            integer dimension(5000,3) :: iptpr1
+            integer dimension(4) :: iptcom
+            integer dimension(3) :: nintst
+            integer dimension(3) :: natm1
+            integer dimension(3) :: natm2
+            integer dimension(3) :: nintp
+            integer dimension(3) :: isame
+            integer dimension(3) :: ifisame
+            integer dimension(3) :: nshift
+            real*8 dimension(15000) :: ralocal
+            common /conf1/ ra,pmass,volm,amass,avera,sumra,ranopbc
+            common /conf2/ va,fa,volv,potpat,djnudge,djnnudge,fuperpt2,fat2,indupdproj
+            common /conf3/ itag,natoms,natype,natms
+            common /permafrost/ rinfraperm,ninfraperm,nainfraperm,naperm,iperm,itinfraperm
+            common /harmcntr/ harmcntr,harmspr,nharm,iharm
+            common /fpi/ sprconfpi,enerfpi,cntrfa,nfpi,nfpistr,nfpicir,nfpicnt,nfpicom,itagfpi,numimage,ifpi,nimfpi,numfpi,naconstr,iconstr,indallinchains,indallfixend,ifirsttag
+            common /conf4/ cphead
+            common /langevin/ ilangevin,nlangevin
+            common /lunits/ lunout,luninp,lunci,lunco,luncm,lunpot,lunins,luntgr,lunaco,lunvis,lunattr,luncofpi,lunoutfpi,lunqckmin,lunmaxim,luncish
+            common /intlis/ indupd,nstupd,nintpr,mxipot,icntud,nuptdl
+            common /neighborlist/ initflag,nncount,rold,dr,dr1,dr2,rij,rxyz,r2pr,delpr,r2st,rhoij,rhofij,rhofji,rhoji,potpr,drhoijr,drhojir,indpra,iptpr1,iptcom,nintst,natm1,natm2,nintp
+            common /things/ isame,ifisame,nshift
+            common /unscale/ ralocal
+        end subroutine embed
+        subroutine dfrhodrho(rho1,natm1,ipot,fprho) ! in :al_:tsase/calculators/al/code/dfrhoDblexp.f
+            real*8 dimension(5000,3) :: rho1
+            integer dimension(3) :: natm1
+            integer :: ipot
+            real*8 dimension(5000,3) :: fprho
+            real*8 dimension(15000) :: ra
+            real*8 :: pmass
+            real*8 :: volm
+            real*8 dimension(10) :: amass
+            real*8 dimension(15000) :: avera
+            real*8 dimension(15000) :: sumra
+            real*8 dimension(15000) :: ranopbc
+            real*8 dimension(15000) :: va
+            real*8 dimension(15000) :: fa
+            real*8 :: volv
+            real*8 dimension(5000) :: potpat
+            real*8 dimension(15000) :: djnudge
+            real*8 dimension(15000) :: djnnudge
+            real*8 dimension(15000) :: fuperpt2
+            real*8 dimension(15000) :: fat2
+            integer :: indupdproj
+            integer dimension(5000) :: itag
+            integer :: natoms
+            integer :: natype
+            integer dimension(10) :: natms
+            real*8 dimension(15000) :: rinfraperm
+            integer :: ninfraperm
+            integer :: nainfraperm
+            integer :: naperm
+            integer dimension(5000) :: iperm
+            integer dimension(5000) :: itinfraperm
+            real*8 dimension(15000) :: harmcntr
+            real*8 dimension(5000) :: harmspr
+            integer :: nharm
+            integer dimension(5000) :: iharm
+            real*8 dimension(1200) :: sprconfpi
+            real*8 dimension(1200) :: enerfpi
+            real*8 dimension(1200) :: cntrfa
+            integer :: nfpi
+            integer :: nfpistr
+            integer :: nfpicir
+            integer :: nfpicnt
+            integer dimension(10) :: nfpicom
+            integer dimension(1200) :: itagfpi
+            integer :: numimage
+            integer dimension(1200) :: ifpi
+            integer dimension(1200) :: nimfpi
+            integer dimension(1200) :: numfpi
+            integer :: naconstr
+            integer dimension(5000) :: iconstr
+            integer :: indallinchains
+            integer :: indallfixend
+            integer :: ifirsttag
+            character*1 dimension(10,80) :: cphead
+            integer dimension(15000) :: ilangevin
+            integer :: nlangevin
+            real*8 dimension(100,3) :: potpar
+            real*8 :: rskinmax
+            real*8 dimension(3) :: rskin
+            real*8 dimension(3) :: rskin2
+            real*8 dimension(3) :: skndpt
+            real*8 dimension(3) :: rcut
+            real*8 dimension(3) :: rcut2
+            real*8 dimension(10) :: rhocut1st
+            real*8 dimension(10) :: rhocut2st
+            real*8 dimension(10) :: phicutst
+            integer :: maxneb
+            integer :: maxnpr
+            integer :: npotpar
+            integer :: iorderf
+            integer :: indf1
+            common /conf1/ ra,pmass,volm,amass,avera,sumra,ranopbc
+            common /conf2/ va,fa,volv,potpat,djnudge,djnnudge,fuperpt2,fat2,indupdproj
+            common /conf3/ itag,natoms,natype,natms
+            common /permafrost/ rinfraperm,ninfraperm,nainfraperm,naperm,iperm,itinfraperm
+            common /harmcntr/ harmcntr,harmspr,nharm,iharm
+            common /fpi/ sprconfpi,enerfpi,cntrfa,nfpi,nfpistr,nfpicir,nfpicnt,nfpicom,itagfpi,numimage,ifpi,nimfpi,numfpi,naconstr,iconstr,indallinchains,indallfixend,ifirsttag
+            common /conf4/ cphead
+            common /langevin/ ilangevin,nlangevin
+            common /potent/ potpar,rskinmax,rskin,rskin2,skndpt,rcut,rcut2,rhocut1st,rhocut2st,phicutst,maxneb,maxnpr,npotpar,iorderf,indf1
+        end subroutine dfrhodrho
+    end interface 
+end python module al_
+
+! This file was auto-generated with f2py (version:2.2.6).
+! See:
+! https://web.archive.org/web/20140822061353/http://cens.ioc.ee/projects/f2py2e

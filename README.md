@@ -1,4 +1,7 @@
-# TSASE: Transition State Library for ASE
+*This repository contains a version of `tsase` modified by Brian Puchala using `Claude Code` to migrate `tsase` from `numpy.distutils` to `meson-python` for compatibility with NumPy >= 2.0. All modifications are tracked in git and the modified project is licensed under the GNU General Public License v3.0, or (at your option) any later version. `Claude Code` summarized the changes made in [CHANGES.md](CHANGES.md)*
+
+
+# (modified) TSASE: Transition State Library for ASE 
 
 TSASE is a Python library built upon the [Atomic Simulation Environment (ASE)](https://wiki.fysik.dtu.dk/ase/index.html) for performing transition state theory calculations and saddle point searches.
 

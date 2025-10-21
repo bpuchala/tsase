@@ -1,0 +1,73 @@
+!    -*- f90 -*-
+! Note: the context of this file is case sensitive.
+
+python module lepspho_ ! in 
+    interface  ! in :lepspho_
+        subroutine force(ra1,fa1,utot) ! in :lepspho_:tsase/calculators/lepspho/code/lepspho.f
+            real*8 dimension(6) :: ra1
+            real*8 dimension(6) :: fa1
+            real*8 dimension(1) :: utot
+            real*8 dimension(6) :: ralocal
+            real*8 :: cput0
+            real*8 :: cputas
+            real*8 :: cputil
+            real*8 :: cputig
+            real*8 :: cpudel
+            real*8 :: cputr2
+            real*8 :: cputbl
+            real*8 :: cpudef
+            real*8 :: cputpb
+            real*8 :: cpupbs
+            real*8 :: cpucpr
+            real*8 :: cpu372
+            real*8 :: cpu370
+            real*8 :: cpu373
+            real*8 :: cpu380
+            real*8 :: cpu381
+            real*8 :: cpu382
+            real*8 :: cpu383
+            real*8 :: cpu375
+            real*8 :: cpu377
+            real*8 :: cpu376
+            real*8 :: cpu3761
+            common /unscale/ ralocal
+            common /cputim/ cput0,cputas,cputil,cputig,cpudel,cputr2,cputbl,cpudef,cputpb,cpupbs,cpucpr,cpu372,cpu370,cpu373,cpu380,cpu381,cpu382,cpu383,cpu375,cpu377,cpu376,cpu3761
+        end subroutine force
+        function cq(r,r0,alpha,dd,ap1) ! in :lepspho_:tsase/calculators/lepspho/code/lepspho.f
+            real*8 :: r
+            real*8 :: r0
+            real*8 :: alpha
+            real*8 :: dd
+            real*8 :: ap1
+            real*8 :: cq
+        end function cq
+        function cqp(r,r0,alpha,dd,ap1) ! in :lepspho_:tsase/calculators/lepspho/code/lepspho.f
+            real*8 :: r
+            real*8 :: r0
+            real*8 :: alpha
+            real*8 :: dd
+            real*8 :: ap1
+            real*8 :: cqp
+        end function cqp
+        function xj(r,r0,alpha,dd,ap1) ! in :lepspho_:tsase/calculators/lepspho/code/lepspho.f
+            real*8 :: r
+            real*8 :: r0
+            real*8 :: alpha
+            real*8 :: dd
+            real*8 :: ap1
+            real*8 :: xj
+        end function xj
+        function xjp(r,r0,alpha,dd,ap1) ! in :lepspho_:tsase/calculators/lepspho/code/lepspho.f
+            real*8 :: r
+            real*8 :: r0
+            real*8 :: alpha
+            real*8 :: dd
+            real*8 :: ap1
+            real*8 :: xjp
+        end function xjp
+    end interface 
+end python module lepspho_
+
+! This file was auto-generated with f2py (version:2.2.6).
+! See:
+! https://web.archive.org/web/20140822061353/http://cens.ioc.ee/projects/f2py2e
